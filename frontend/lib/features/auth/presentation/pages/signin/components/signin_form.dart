@@ -4,12 +4,19 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../cubit/signin/signin_cubit.dart';
 
-class SignInForm extends StatelessWidget {
+class SignInForm extends StatefulWidget {
   const SignInForm({Key? key}) : super(key: key);
 
   @override
+  State<SignInForm> createState() => _SignInFormState();
+}
+
+class _SignInFormState extends State<SignInForm> {
+  final formKey = GlobalKey<FormState>();
+  @override
   Widget build(BuildContext context) {
     return Form(
+      key: formKey,
       autovalidateMode: AutovalidateMode.onUserInteraction,
       child: Column(
         children: [
@@ -39,7 +46,12 @@ class SignInForm extends StatelessWidget {
           TextFormField(
             textInputAction: TextInputAction.done,
             obscureText: true,
-            onChanged: BlocProvider.of<SignInCubit>(context).passwordOnChange,
+            onChanged: ((value) => setState(
+                  () {
+                    BlocProvider.of<SignInCubit>(context)
+                        .passwordOnChange(value);
+                  },
+                )),
             decoration: const InputDecoration(
               enabledBorder: OutlineInputBorder(
                 borderSide: BorderSide(
@@ -64,9 +76,12 @@ class SignInForm extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size.fromHeight(50),
               ),
-              onPressed: () {
-                BlocProvider.of<SignInCubit>(context).signIn();
-              },
+              onPressed: formKey.currentState == null ||
+                      !formKey.currentState!.validate()
+                  ? null
+                  : () {
+                      BlocProvider.of<SignInCubit>(context).signIn();
+                    },
               child: const Text(
                 "Sign In",
               ),

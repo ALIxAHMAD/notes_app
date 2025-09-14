@@ -10,15 +10,15 @@ import '../../features/notes/presentation/pages/notes.dart';
     CustomRoute(
       page: SignUpScreen,
       initial: true,
-      transitionsBuilder: TransitionsBuilders.noTransition,
+      transitionsBuilder: TransitionsBuilders.slideLeft,
     ),
     CustomRoute(
       page: SignInScreen,
-      transitionsBuilder: TransitionsBuilders.noTransition,
+      transitionsBuilder: TransitionsBuilders.slideRight,
     ),
     CustomRoute(
       page: NotesPage,
-      transitionsBuilder: TransitionsBuilders.noTransition,
+      transitionsBuilder: TransitionsBuilders.zoomIn,
     ),
   ],
 )

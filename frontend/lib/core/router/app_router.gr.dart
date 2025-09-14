@@ -30,7 +30,7 @@ class AppRouter extends _i4.RootStackRouter {
       return _i4.CustomPage<dynamic>(
         routeData: routeData,
         child: const _i1.SignUpScreen(),
-        transitionsBuilder: _i4.TransitionsBuilders.noTransition,
+        transitionsBuilder: _i4.TransitionsBuilders.slideLeft,
         opaque: true,
         barrierDismissible: false,
       );
@@ -39,7 +39,7 @@ class AppRouter extends _i4.RootStackRouter {
       return _i4.CustomPage<dynamic>(
         routeData: routeData,
         child: const _i2.SignInScreen(),
-        transitionsBuilder: _i4.TransitionsBuilders.noTransition,
+        transitionsBuilder: _i4.TransitionsBuilders.slideRight,
         opaque: true,
         barrierDismissible: false,
       );
@@ -48,7 +48,7 @@ class AppRouter extends _i4.RootStackRouter {
       return _i4.CustomPage<dynamic>(
         routeData: routeData,
         child: const _i3.NotesPage(),
-        transitionsBuilder: _i4.TransitionsBuilders.noTransition,
+        transitionsBuilder: _i4.TransitionsBuilders.zoomIn,
         opaque: true,
         barrierDismissible: false,
       );
